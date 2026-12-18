@@ -4,9 +4,9 @@ import unittest
 
 import numpy as np
 
-from cg_io.trajectory import neighbors, whole
-from secondary_structure.block_statistics import block_sem
-from transport.cube_transport import diffusion, msd
+from aa04_conformation.secondary_structure import block_sem
+from cg08_model_assembly.trajectory import neighbors, whole
+from cg11_msd_diffusion.msd import diffusion, msd
 
 
 class TestMethods(unittest.TestCase):

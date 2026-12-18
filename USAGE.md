@@ -17,7 +17,7 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests
 ```
 
-The tests check time blocks, periodic contacts, mean squared displacement (MSD) and diffusion. They use synthetic arrays and work without the companion data. Install the extra tools only for the workflows that use them.
+The tests check time blocks, periodic contacts, paired density ratios, the fit window, mean squared displacement (MSD) and diffusion. They use synthetic arrays and work without the companion data. Install the extra tools only for the workflows that use them.
 
 ## Companion data
 
@@ -52,8 +52,10 @@ python -m cg11_msd_diffusion.refit_msd
 
 | Source in `observables/` | Output |
 | --- | --- |
-| `phase-density.csv` | `phase_behavior/original/exploratory_regional_fit.csv` |
+| `phase-density.csv` and the three `*_310K_openabc_profiles.csv` tables | `phase_behavior/original/exploratory_regional_fit.csv` and `phase_behavior/original/density_ratio_310K.csv` |
 | `K-MSD.csv` for each construct | `transport/original/diffusion.csv` |
+
+Use the `--original` command above for the values in Fig. 6d, Fig. 6g and Fig. S18. Coordinates in the companion trajectories are subsampled. Recomputing densities from them can change the fitted intercepts and density ratios slightly. The line fitted to temperature versus the scaled half-difference uses eight points (290–360 K). The mean of the central and outer densities is fitted separately as a linear function of temperature.
 
 ## Monomer analysis
 
@@ -165,9 +167,9 @@ python -m cg09_slab_phase_behavior.density_profiles
 python -m cg09_slab_phase_behavior.critical_temperature
 ```
 
-Sequence tables are under `sequence_properties/`. To check a single temperature, run `python -m cg09_slab_phase_behavior.density_profiles 310`. The combined analysis reads `phase_behavior/T/regions.csv` for all eight temperatures from 290 to 360 K in 10 K increments.
+Sequence tables are under `sequence_properties/`. To check a single temperature, run `python -m cg09_slab_phase_behavior.density_profiles 310`. The combined analysis reads `phase_behavior/T/regions.csv` for all ten temperatures from 290 to 380 K in 10 K increments.
 
-Slab profiles cover (500, 3000] ns in five 500 ns blocks. Inspect the construct-specific status files for the coexistence checks. The regional fit uses 290–350 K and an exponent of 0.325. Its output, `phase_behavior/exploratory_regional_fit.csv`, estimates the equilibrium critical temperature by extrapolation. Stable coexistence remains unconfirmed. The pressure anisotropy gives an apparent interfacial tension.
+Slab profiles cover (500, 3000] ns in five 500 ns blocks. Inspect the construct-specific status files for the coexistence checks. The regional fit uses 290–360 K and an exponent of 0.325. Its output, `phase_behavior/exploratory_regional_fit.csv`, estimates the equilibrium critical temperature by extrapolation. Stable coexistence remains unconfirmed. The 370 and 380 K profiles are excluded from the fit. In Fig. 6g the 310 K mean central density (|z| < 5 nm) is divided by the mean outer density (|z| > 50 nm). The paired jackknife omits one 500 ns block at a time from both regions. See `phase_behavior/density_ratio_310K.csv`.
 
 ### Cube transport at 310 K
 

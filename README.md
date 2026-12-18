@@ -21,7 +21,7 @@ The directory numbers follow the Methods section. The [usage guide](USAGE.md) gi
 ### Coarse-grained simulations and condensate analysis
 
 - [cg08_model_assembly](cg08_model_assembly/) defines the HPS-Urry model and assembles 100 chains from representative monomer conformations.
-- [cg09_slab_phase_behavior](cg09_slab_phase_behavior/) runs slab simulations, calculates axial density profiles and fits regional densities across temperatures.
+- [cg09_slab_phase_behavior](cg09_slab_phase_behavior/) runs slab simulations, calculates 290–380 K axial density profiles and 310 K density ratios, and fits regional densities over 290–360 K.
 - [cg10_viscosity](cg10_viscosity/) runs cubic-box simulations and estimates zero-shear viscosity from pressure fluctuations.
 - [cg11_msd_diffusion](cg11_msd_diffusion/) calculates mean squared displacements and self-diffusion coefficients for residue beads and chain centers of mass.
 - [cg12_contacts_310k](cg12_contacts_310k/) quantifies intrachain and interchain contacts at 310 K and compares residue pairs shared by the constructs.

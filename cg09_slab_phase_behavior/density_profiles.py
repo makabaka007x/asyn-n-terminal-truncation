@@ -1,8 +1,6 @@
-"""Regional densities, plateau checks and pressure anisotropy in fixed slabs."""
+"""Regional densities and plateau checks in fixed slabs."""
 
 import argparse
-import csv
-import gzip
 import json
 from collections import deque
 
@@ -26,19 +24,6 @@ FIRST, LAST, BLOCK_STEPS = 500 * NS, 3000 * NS, 500 * NS
 FRAME = NS
 BLOCKS = 5
 BLOCK_NUMBERS = np.arange(1, BLOCKS + 1)
-
-
-def read_pressure(directory, first, last):
-    result = {}
-    with gzip.open(directory / "pressure.csv.gz", "rt") as stream:
-        for row in csv.DictReader(stream):
-            step = int(row["step"])
-            if first < step <= last:
-                xx, yy, zz, lz = [
-                    float(row[k]) for k in ("Pxx_bar", "Pyy_bar", "Pzz_bar", "Lz_nm")
-                ]
-                result[step] = 0.05 * lz * (zz - 0.5 * (xx + yy))
-    return result
 
 
 def centered(x, box, mass):
@@ -207,20 +192,6 @@ def analyze(name, out, temperature):
         conc = np.full((BLOCKS, 2), np.nan)
     lateral_fractions = [float(np.mean(block)) for block in slab_checks]
     stable = stable and min(lateral_fractions) >= 0.8
-    pressure = read_pressure(directory, first=FIRST, last=LAST)
-    pressure_steps = np.arange(FIRST + NS, LAST + 1, NS)
-    if set(pressure_steps) != pressure.keys():
-        raise ValueError(
-            f"{name}: incomplete directional pressure samples in the analysis window"
-        )
-    gamma_samples = np.array([pressure[step] for step in pressure_steps])
-    gamma = gamma_samples.reshape(BLOCKS, -1).mean(axis=1)
-    gamma_ok = (
-        stable
-        and gamma.mean() > 0
-        and np.all(gamma > 0)
-        and np.ptp(gamma) <= gamma.mean()
-    )
     profile_columns = [
         "z_nm",
         *[f"block{j}_mM" for j in BLOCK_NUMBERS],
@@ -238,25 +209,15 @@ def analyze(name, out, temperature):
         save_bead_profiles(out / f"{name}_openabc_profiles.csv", zc, bead_profiles)
     np.savetxt(
         out / f"{name}_blocks.csv",
-        np.column_stack([BLOCK_NUMBERS, conc, gamma]),
+        np.column_stack([BLOCK_NUMBERS, conc]),
         delimiter=",",
-        header="block,dilute_mM,dense_mM,gamma_mN_m",
+        header="block,dilute_mM,dense_mM",
         comments="",
     )
-    gamma_running = np.cumsum(gamma_samples) / np.arange(1, len(gamma_samples) + 1)
-    np.savetxt(
-        out / f"{name}_pressure-derived.csv",
-        np.column_stack([pressure_steps, gamma_samples, gamma_running]),
-        delimiter=",",
-        header="step,gamma_mN_m,running_gamma_mN_m",
-        comments="",
-    )
-
     volume = float(np.prod(box))
     slab_thickness = [float(fit[4]) if fit is not None else None for fit in fits]
     meta = {
         "coexistence_sampled": stable,
-        "surface_tension_stable": bool(gamma_ok),
         "box_nm": box.tolist(),
         "volume_nm3": volume,
         "overall_chain_mM": 100 * MOLAR / volume,
@@ -277,8 +238,6 @@ def analyze(name, out, temperature):
         central_mg_ml=fixed[:, 1].mean(),
         outer_sem=fixed[:, 0].std(ddof=1) / np.sqrt(BLOCKS),
         central_sem=fixed[:, 1].std(ddof=1) / np.sqrt(BLOCKS),
-        apparent_tension_mN_m=gamma.mean(),
-        tension_block_sd=gamma.std(ddof=1),
         coexistence_sampled=stable,
     )
 
@@ -297,12 +256,12 @@ def save_bead_profiles(path, z, blocks):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("temperatures", nargs="*", type=int, metavar="K")
-    temperatures = parser.parse_args().temperatures or range(290, 361, 10)
+    temperatures = parser.parse_args().temperatures or range(290, 381, 10)
     root = OUTPUT / "phase_behavior"
     for temp in temperatures:
-        if temp not in range(290, 361, 10):
+        if temp not in range(290, 381, 10):
             parser.error(
-                "Choose a deposited temperature from 290 through 360 K in 10 K increments"
+                "Choose a deposited temperature from 290 through 380 K in 10 K increments"
             )
         out = root / f"{temp}K"
         out.mkdir(parents=True, exist_ok=True)

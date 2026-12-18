@@ -1,4 +1,4 @@
-"""Five-region maps, common-site and residue-class summaries (Figs. 7, S21–S23)."""
+"""Five-region maps, common-site and residue-class summaries (Figs. 7, S20–S22)."""
 
 import numpy as np
 import pandas as pd

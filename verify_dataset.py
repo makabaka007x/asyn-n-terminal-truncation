@@ -152,7 +152,7 @@ def main():
         (model, k, t)
         for model, temps in [
             ("aa", [300]),
-            ("slab", range(290, 361, 10)),
+            ("slab", range(290, 381, 10)),
             ("cube", [310]),
         ]
         for k in NAMES

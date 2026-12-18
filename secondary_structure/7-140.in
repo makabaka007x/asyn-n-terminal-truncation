@@ -1,0 +1,12 @@
+parm topology.pdb [asyn_7_140]
+trajin trajectory.xtc
+
+# LCPO SASA in the context of the complete protein; units are Angstrom^2.
+surf nac_sasa :56-90 out sasa_nac_cpptraj_timeseries.dat
+surf protein_sasa :* out sasa_protein_cpptraj_timeseries.dat
+
+# DSSP-style geometric secondary-structure assignment. Exclude the ACE cap
+# (topology residue 1) so fractions use the 134 protein residues only.
+secstruct ss :2-135 out ss_by_residue.dat totalout ss_total_by_frame.dat sumout ss_residue_summary.dat assignout ss_majority.dat ptrajformat
+run
+quit

@@ -1,0 +1,34 @@
+# Python and local environments
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+.pytest_cache/
+.ruff_cache/
+*.so
+*.egg-info/
+build/
+dist/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Local inputs and generated results
+/outputs/
+/mdtraj/
+/data/
+*.xtc
+*.trr
+*.dcd
+*.tpr
+*.edr
+*.cpt
+*.chk
+*.log
+*.npy
+*.npz
+*.zip
+*.tar*
+*.csv.gz

@@ -1,0 +1,11 @@
+parm topology.pdb [asyn_1_140]
+trajin trajectory.xtc
+
+# LCPO solvent-accessible surface area; cap is residue 1, biological NAC 61-95 is 62-96.
+surf nac_sasa :62-96 out sasa_nac_cpptraj_timeseries.dat
+surf protein_sasa :* out sasa_protein_cpptraj_timeseries.dat
+
+# Exclude ACE cap, analyze biological alpha-syn residues 1-140.
+secstruct ss :2-141 out ss_by_residue.dat totalout ss_total_by_frame.dat sumout ss_residue_summary.dat assignout ss_majority.dat ptrajformat
+run
+quit

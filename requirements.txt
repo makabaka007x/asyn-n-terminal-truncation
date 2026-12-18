@@ -1,0 +1,6 @@
+# Core analysis. Use a separate environment for simulation and GetContacts.
+numpy>=1.26
+scipy>=1.13
+pandas>=2.1
+MDAnalysis>=2.8
+scikit-learn>=1.5

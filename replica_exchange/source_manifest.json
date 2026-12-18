@@ -1,0 +1,799 @@
+{
+  "systems": {
+    "1-140": {
+      "cpu_gpu_handoff_ps": 2282.9,
+      "files": [
+        {
+          "local_path": "raw/1-140/replica_00/state.log",
+          "sha256": "cd47b735a9e4aba252f1b175e31a82b9851f3b501284684e8f21bf91f8fdd098",
+          "bytes": 502861
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_00/state_gpu.part0002.log",
+          "sha256": "265103c71bc28bda91fb227ec8155534c64e46d7587ceb3de4f01a51bc732d9a",
+          "bytes": 381404
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_00/state_gpu.part0003.log",
+          "sha256": "2afd9af6a04c432e6fce5e78ea242c90db8df78d72dbc35c71bd2d2a3b7d5b08",
+          "bytes": 12796599
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_00/state_gpu.part0004.log",
+          "sha256": "047a4b92549cfbeabb495bd99ef92f6af27b539682396ca9ed4d65a40808ecb2",
+          "bytes": 38613685
+        },
+        {
+          "local_path": "raw/1-140/replica_00/state.edr",
+          "sha256": "128fbdce9307baad2c0bb1adc1b1d32b16eab4161665d6ed7ead8aad114bc008",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/replica_01/state.edr",
+          "sha256": "14b59ea5b4005aec4167086dee6a02a6e7526b0f7dccf85bc84f1574bd39ed3b",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/replica_02/state.edr",
+          "sha256": "4ad4c50d07020be0da45f3aaeabc433320ad840924508469b6704d5ddf117f97",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/replica_03/state.edr",
+          "sha256": "ff6732c490d67e0212f10061bb55d84d2d1ace5c29cd6d32c9cea8be3fefc7d9",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/replica_04/state.edr",
+          "sha256": "665cc7360f40223f15005b9d230d54b28e790cdce2ccd849aae9a8432a9b45e8",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/replica_05/state.edr",
+          "sha256": "0e192208bf3befe50ac917108d9856ba83fdb805afba63aa859cb1a5f04666ba",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/replica_06/state.edr",
+          "sha256": "48a76c37d16161f28363dea9358123852c9b81c13232427fc642540e212d23b2",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/replica_07/state.edr",
+          "sha256": "1237375b76a0bbb73f89a82e03b88528a5e3b2444698d68997b095d83b71933b",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/replica_08/state.edr",
+          "sha256": "005c5ba34643c6ef4431f9c662fe60bc1e15ca9fbafb54afdf7b5ab74d4f63d7",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/replica_09/state.edr",
+          "sha256": "172c45ec0d5854d15933384ec6223b2b9e6b0998a8d080408b233c60b5eae4f8",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/replica_10/state.edr",
+          "sha256": "3a61a9cf976c99d5ba4b08618f594dbadd57caa257d7e2e83fa6bf1f84df8172",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/replica_11/state.edr",
+          "sha256": "329355b036f74ad6e826600a34182f5fa0b71cc90a199aa98cbb9918ca07bdcd",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_00/state_gpu.part0002.edr",
+          "sha256": "7ea5717f1905b4919f92c43c8dd33a3674ada819dff5a95d887a6a676656209b",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_00/state_gpu.part0003.edr",
+          "sha256": "1571dd920e486ca0ef1043af595de77e2d107760ab83e8afdc607c28b2f68e7c",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_00/state_gpu.part0004.edr",
+          "sha256": "80ace6ed0e737f7acd65ab0f60f420521a5024180ba36ba61cf9dc280f3267c3",
+          "bytes": 4002348
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_01/state_gpu.part0002.edr",
+          "sha256": "d148ebd676bfac920f2d511ddfafaa4e9d9459e4889597d8a8910ea1e38cea8a",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_01/state_gpu.part0003.edr",
+          "sha256": "39c0882383b01979127a202025f5a1aa63db6ada9a61b998ce9de0b828bc62f1",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_01/state_gpu.part0004.edr",
+          "sha256": "a64a66f00e715727addf1cbc1181930987322b99d79f2eb2490519909b5b3a53",
+          "bytes": 4002348
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_02/state_gpu.part0002.edr",
+          "sha256": "a2cf660b59260dfae1e75bb73b0515311fa947c6d3ac6513bf139ed6374b80ac",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_02/state_gpu.part0003.edr",
+          "sha256": "e5fb03b4e73feece36a5277b9b835e011bd606a7bfbdfda49d202d18f719fa82",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_02/state_gpu.part0004.edr",
+          "sha256": "2cebffed2cff9d723145940d2bdec9a7fbd06ec6cc89bbb0b97afc8a52da425f",
+          "bytes": 4002348
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_03/state_gpu.part0002.edr",
+          "sha256": "1802db71b4a6d14bc5b5317f8fd0d22e34d5ef905a26768b0c142762aae476d8",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_03/state_gpu.part0003.edr",
+          "sha256": "807aa9871838356d9f315b1dcd105c0bda78430a35775bba7ad60ea789636580",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_03/state_gpu.part0004.edr",
+          "sha256": "9c2bfa0c804ba2a9fad7175558b01e556daab09d7b08d1fdb16cf3e40a5501b4",
+          "bytes": 4002348
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_04/state_gpu.part0002.edr",
+          "sha256": "99cde9c6f23dd5206afa2a5d66171b2889d384f5ce8f485444ff91e31c379cd7",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_04/state_gpu.part0003.edr",
+          "sha256": "2c1914c493e9b77de7ee85331b9c95fbda44807c2ed6b85470d3efe352116bb6",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_04/state_gpu.part0004.edr",
+          "sha256": "037566e9ff9ba6610c63ef777ffea4d36766d7483ad1f34c97ef77cef9254496",
+          "bytes": 4002348
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_05/state_gpu.part0002.edr",
+          "sha256": "d9404fda5045fd1e1c924bc21dcabbe64b2fa5d1fd5251f8d4ac5427b50d3d10",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_05/state_gpu.part0003.edr",
+          "sha256": "12f890db3aa68cb44c18915aa4e6e6233c8bf3e7ed5f1cae4c5bb44e92b3922c",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_05/state_gpu.part0004.edr",
+          "sha256": "7bd5d07df41ed6e26e3eba7dc995a9f7f2c7cbd9dd817c57224ef3120ced3f10",
+          "bytes": 4002348
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_06/state_gpu.part0002.edr",
+          "sha256": "479281e45262528e6812ae07d61262b2d2bef6337dd64d8dc6a422578ee966f1",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_06/state_gpu.part0003.edr",
+          "sha256": "3409d6fa0083acc1c4db2382c1fec410a729369c021a50cbd03cc0d97541098a",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_06/state_gpu.part0004.edr",
+          "sha256": "5dc84dfe7bae1077a6a5703fe6e13fb9b24082733eef07f8c8e3b9c43589c3b4",
+          "bytes": 4002348
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_07/state_gpu.part0002.edr",
+          "sha256": "0ff1f08dba7bd4140cf5bac88d3be41398a24296fbf1a0174d8c150a9046c26e",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_07/state_gpu.part0003.edr",
+          "sha256": "b6d6bc25d46642fe68b9fa35aab10cab1e856277eea4b9da0e7533e3163e575b",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_07/state_gpu.part0004.edr",
+          "sha256": "5debc2ec47f8b3cd5183f5e6997e02acaca12bc9b01e205debe4cd41b9decbf7",
+          "bytes": 4002348
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_08/state_gpu.part0002.edr",
+          "sha256": "ee071544c014e02c809a288e345733abe74ab9b4549d40308bd9235b983906b0",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_08/state_gpu.part0003.edr",
+          "sha256": "fc3a76f0627c47aa549d666b2165909ba695f11f8e3fc0b16f81b812e4fb7160",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_08/state_gpu.part0004.edr",
+          "sha256": "e3d8b838599fe8e82d24bc68315dc78570ec9dc831230c55c635e7dcaf3c4f48",
+          "bytes": 4002348
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_09/state_gpu.part0002.edr",
+          "sha256": "cf0baf35bbc82d7ac533cb5e42ad28f36e3fc71bcbb9fb21de1b70fddebc4b7c",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_09/state_gpu.part0003.edr",
+          "sha256": "e380bb2306c696bcf2705e824ea50fe94557ef05a32a2c4783bc406150ea2e8c",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_09/state_gpu.part0004.edr",
+          "sha256": "a671b9e8ec36737784318f86d2abf83b6914c02fcbd3582b320dbd897d80e7ae",
+          "bytes": 4002348
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_10/state_gpu.part0002.edr",
+          "sha256": "536beb4555df2a8c656366e395327ec1a311b6d5e76e1ced2295356284045f7f",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_10/state_gpu.part0003.edr",
+          "sha256": "6411dd773f2ac0f79f1a3cc78a90ac4afa4496194e5ee2302358ca3dad569993",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_10/state_gpu.part0004.edr",
+          "sha256": "071740e5465d63c31a282d8435b13198c505a1061ba34a4ebcc772d524b01780",
+          "bytes": 4002348
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_11/state_gpu.part0002.edr",
+          "sha256": "304b4d7455bcb27e7ef93c33045e21114363047d3397c9c43911acdf544eb140",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_11/state_gpu.part0003.edr",
+          "sha256": "0055f382b67c743726a90e5f8691fbcf205aa0044e4720e53fc6915bd12e584c",
+          "bytes": 1332816
+        },
+        {
+          "local_path": "raw/1-140/gpu_v01/replica_11/state_gpu.part0004.edr",
+          "sha256": "94ff31a1308ddb79825796f8448843632ec217cf55c7b89822dedcfe9124da48",
+          "bytes": 4002348
+        }
+      ]
+    },
+    "7-140": {
+      "cpu_gpu_handoff_ps": 2292.9,
+      "files": [
+        {
+          "local_path": "raw/7-140/replica_00/state.log",
+          "sha256": "3cf7d753a6ee90f5c3ec34e7668036f45435ff8e643afa67ceb2baf6a2c547cd",
+          "bytes": 504607
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_00/state_gpu.part0002.log",
+          "sha256": "d1b01f75ace92cfd73523b1ef3d2cddf87bb86e8eeaa9e4d78df7be1e06926be",
+          "bytes": 381621
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_00/state_gpu.part0003.log",
+          "sha256": "2727290ab74fba55ce414a5a825cb5c355afd8d79e5c511d06b10c6fd2e4c2e0",
+          "bytes": 34393186
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_00/state_gpu.part0004.log",
+          "sha256": "e04ec57d97e0b8b0b54ea4ea1854f60419f6fff6876639568bbf49b66852e0e6",
+          "bytes": 17018754
+        },
+        {
+          "local_path": "raw/7-140/replica_00/state.edr",
+          "sha256": "604fec25104bd3e6855431d189f9803fa5858a076977a746bbb991814a6257b5",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/replica_01/state.edr",
+          "sha256": "9b89e771ccc70be527bc90454f93ed5603e0e86cccd653dcb847d264392df664",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/replica_02/state.edr",
+          "sha256": "6197aad723cb46f4c2c67f6cf464d70a0b58a3dc2714882a6873b3d8ab5b9824",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/replica_03/state.edr",
+          "sha256": "00e78d4bf7c2614db2032d052714cca0ef91962dede418b571d8e45de6b5c69d",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/replica_04/state.edr",
+          "sha256": "0ee941dcce4832848fc99276d7bbb2afe4aff1e80d469c70ebb12b09a6dd0142",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/replica_05/state.edr",
+          "sha256": "261aa0f915e44dd1d8502cf8a7c8e0d3097eeb9e36a5692d3e5ab6f9f6221f27",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/replica_06/state.edr",
+          "sha256": "df1cd791e839873e92316df86fa9c77b9b6e4ab5b322a2c9c0a06747b78db94d",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/replica_07/state.edr",
+          "sha256": "421a1f0c7c8c27bc30a1b9545d22a56cc3169735b5e3c3e28892dd9a36579262",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/replica_08/state.edr",
+          "sha256": "5a06cd96bf1c756d605d76df006f2548363520477416158b9249a61ac409b522",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/replica_09/state.edr",
+          "sha256": "942d2197b0be9daba4fa945d764a758acd58618759e3653295f74fcd2aaf13a7",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/replica_10/state.edr",
+          "sha256": "882cd0f527027e1b829ed36af92b93db7390bbd64e2e4f6a267baae3cfd1fc3e",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/replica_11/state.edr",
+          "sha256": "fdd7fc43c78c25a721da43c6c2ac26dbd826992fd7945ae0097956f1e629305b",
+          "bytes": 32496
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_00/state_gpu.part0002.edr",
+          "sha256": "9d6f9b736be71bfaf95fe567fc17ed795a0c117e4d67d325fff4f3f03b7774bc",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_00/state_gpu.part0003.edr",
+          "sha256": "3790ea6aa0b9becc09f484e866b47fd83c22ce8227b642f80b71804a7939d03a",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_00/state_gpu.part0004.edr",
+          "sha256": "bf9258be0558f2fcf2cb292024f5bf8b8e4493506b1e97175b7e4ef8ed1af468",
+          "bytes": 1760268
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_01/state_gpu.part0002.edr",
+          "sha256": "8328924a3bb4e429982841ba15c5e778284ffa1242d5b7f096cdb5adcd7ee4ff",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_01/state_gpu.part0003.edr",
+          "sha256": "a3ebc46f9bbdf45ba6f434e5a33df05d79fb405389fe1c5d7e484a9bc68bc1ca",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_01/state_gpu.part0004.edr",
+          "sha256": "4a4da90d791825b851edf802da3d87d7d68e77622b1e40dd65db824a3da99e29",
+          "bytes": 1760268
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_02/state_gpu.part0002.edr",
+          "sha256": "2f4a965c8e77d002898867a9b312df0e7714d17b0c225a7c3f8b8d0653099c5d",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_02/state_gpu.part0003.edr",
+          "sha256": "12965d760273a73b65b6dc9f2c72fd639713e4ec59c0a2e1c0448b68a580e9b6",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_02/state_gpu.part0004.edr",
+          "sha256": "7a28432555b724db221756e0be42d8703bb4ba8da2c86326210fd63fc5e2b0ac",
+          "bytes": 1760268
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_03/state_gpu.part0002.edr",
+          "sha256": "c4a1db3ab75fbf995fa4fd59f2f7f65a92b4b43046c1175b46500111e43e4e7f",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_03/state_gpu.part0003.edr",
+          "sha256": "a9ec23c82c26728295b4040d63664d3fb426b8487b8bbace57f534b155ec902f",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_03/state_gpu.part0004.edr",
+          "sha256": "ba8ac2a835f543a88bf98e1ffeed0fc27c40e0318a8f239c302a68bdc8953c57",
+          "bytes": 1760268
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_04/state_gpu.part0002.edr",
+          "sha256": "844a2ef5448733f3938b7f62aa510ce79c43c8a3ca359ecfe63952e400d63b2a",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_04/state_gpu.part0003.edr",
+          "sha256": "588456a8e46033be98acd003c8eaff55fabcbfa01ffd83e7b7adb465802ffd33",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_04/state_gpu.part0004.edr",
+          "sha256": "8b4171fb1d8845d34658093efe6ba264be91beeba8397db4a171708420a59949",
+          "bytes": 1760268
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_05/state_gpu.part0002.edr",
+          "sha256": "a674ccc2d2954bb3d2b4eb8d61b8e4050e49dbbb9530daa0b841a04aa99a80a4",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_05/state_gpu.part0003.edr",
+          "sha256": "8525aa478c8b1d4f4bf7df7145d289b4e5af7a2606f155c04b0534f23c4d25af",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_05/state_gpu.part0004.edr",
+          "sha256": "d9c70f298ade1bf488c211047f2a3125c28490051b8110e2fe953f134258db8d",
+          "bytes": 1760268
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_06/state_gpu.part0002.edr",
+          "sha256": "25835abc66a5e200ca2fba563e4ba1cb5f0e7df6030ac3f4d935e2bf8afaeba7",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_06/state_gpu.part0003.edr",
+          "sha256": "f06d05b57833d0dfd621570ecd0110177c0c7517b215856ef4933630372916e5",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_06/state_gpu.part0004.edr",
+          "sha256": "3ed20540cfb5557a19ac7a84bbef1fd4903f29cfc8262786ac5fedb8edc34789",
+          "bytes": 1760268
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_07/state_gpu.part0002.edr",
+          "sha256": "b88b91cd5e2300f01881a0a026d25bf80f8565adbc2228b8f82b318a006e3155",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_07/state_gpu.part0003.edr",
+          "sha256": "47aa87740901409affcad59a07ee320f11f69c3b4501aa08fe99a17d185fb1ab",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_07/state_gpu.part0004.edr",
+          "sha256": "24bafdf43f32a2f7aeb346d24a4bc4685b01b38e814ca56e9c8ffdec734fa22f",
+          "bytes": 1760268
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_08/state_gpu.part0002.edr",
+          "sha256": "c69d0351c7e32a49e08164e34d785ea07f2eb029c4762087508812e37d36b9f5",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_08/state_gpu.part0003.edr",
+          "sha256": "59e4679fc43c6132a7a58490944bc226397280957370b4c54113043ee3e39921",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_08/state_gpu.part0004.edr",
+          "sha256": "d2c095c93bf0eb9e37bbcf4986c2dabd3eb2f6ff78160ebad41bf7149ea8b7a0",
+          "bytes": 1760268
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_09/state_gpu.part0002.edr",
+          "sha256": "0ec0f386563d90c6c3e6982219af6a8aabbbd041c64a9833a53d7df8350dbad7",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_09/state_gpu.part0003.edr",
+          "sha256": "a3d605b78aecce4c2fa1d349cdb6e34d8a9db3deb09aeea1d0320713987d74b9",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_09/state_gpu.part0004.edr",
+          "sha256": "2ba12e484b9c4bbd8a7ffe2416b91711ae7bbe508f920af034d2e04e90ca42e3",
+          "bytes": 1760268
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_10/state_gpu.part0002.edr",
+          "sha256": "33237f0e6af7956ccdc538f0b2fe7f141bf29d73d6ed21246c1bd2df90b78083",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_10/state_gpu.part0003.edr",
+          "sha256": "0325b6da95a2d9e72e47076a8c7f2e5377f26443b9e60bb55e98e8e7c1e068d4",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_10/state_gpu.part0004.edr",
+          "sha256": "a08930310abd09ff72ecc15d9d1237f5294f3cbf0fed34195cf3a07740df8c5f",
+          "bytes": 1760268
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_11/state_gpu.part0002.edr",
+          "sha256": "a0e94d90fd8806a95d73e797b1d517cd00b6f3db3175fb0accda088c381e0213",
+          "bytes": 37668
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_11/state_gpu.part0003.edr",
+          "sha256": "db4e32126399188a78b5c2ab0b9fcd77c732ce9f0609bbe730f8fe16795afa91",
+          "bytes": 3574896
+        },
+        {
+          "local_path": "raw/7-140/gpu_v01/replica_11/state_gpu.part0004.edr",
+          "sha256": "0cb7b0ca80d4d2b0eb85d9b4313d11059eae53afe217352d46e4c94506f5d280",
+          "bytes": 1760268
+        }
+      ]
+    },
+    "41-140": {
+      "cpu_gpu_handoff_ps": 2900.9,
+      "files": [
+        {
+          "local_path": "raw/41-140/replica_00/state.log",
+          "sha256": "e7bfd87250c24198dd1c85388a236ccdee54ce9af607c289403f0ffc9d6049e4",
+          "bytes": 658459
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_00/state_gpu.part0002.log",
+          "sha256": "186043288ae5eb7cd66a9e686871a92e74c941753510e8f5a1a6d66d35d45f88",
+          "bytes": 300182
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_00/state_gpu.part0003.log",
+          "sha256": "fb35004e7e2f6d7e171857acd39240e78d7412419cb0d0ab22cec3a3171bf46b",
+          "bytes": 49067255
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_00/state_gpu.part0004.log",
+          "sha256": "2612b35a503c6d2a1ecfeced0051c8995b7420db6bc5d8883ee74e7d808c09fc",
+          "bytes": 2292653
+        },
+        {
+          "local_path": "raw/41-140/replica_00/state.edr",
+          "sha256": "a5de791660f491aa6ca958741ca8142eeac4b6daa08c246bdc1a0d4e40c0dd2b",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/replica_01/state.edr",
+          "sha256": "abcf99a35bf3b413ff060cedc5022229d84d85839f618a69b582abad35140f22",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/replica_02/state.edr",
+          "sha256": "fb48057c2994289739517bdf6f4b7a32ae3f3fac406fe9d7d885a8fe52e75f1d",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/replica_03/state.edr",
+          "sha256": "47fcabfda6602ec42891fda3a30df11c8ff6c0d50b88456a0b1fb962cf3e3eec",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/replica_04/state.edr",
+          "sha256": "4f8d1a0bb0fccd49d64b88f654d720c16d3a4363d738fb2a867a9e557bae164f",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/replica_05/state.edr",
+          "sha256": "2757b76e8b0c162e6787b77e58c753adb4d559771649b264a3954b007fac6440",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/replica_06/state.edr",
+          "sha256": "ed219e197d158f4cf4f93db96047fa0ee38d468a6635ab41957cff48537a7318",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/replica_07/state.edr",
+          "sha256": "df7642080bb2801851eb91bf48418644eebd955a2fd0b0a0ab9d788b37b3f228",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/replica_08/state.edr",
+          "sha256": "4f20b406df6fa63213a2bcd4a976e1e2bcd403c6bd3c7b0d31534b18a1784404",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/replica_09/state.edr",
+          "sha256": "f15f4717ac8793584437699d0cd6bff45273a4da4a501ff5a254d76b8a386148",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/replica_10/state.edr",
+          "sha256": "9d1313d7a557f005da47e1813e71ccdfd58acdf72cc41cbeb0ec14e0f9680285",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/replica_11/state.edr",
+          "sha256": "2e4d8947ef1ad9ecb0f43ff551c3019f358c0751586607006c1ba39a5c3881f9",
+          "bytes": 43296
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_00/state_gpu.part0002.edr",
+          "sha256": "554c4e204a0a6247e29b06848d3e14bef14260f590cad2d30b505303ec76f0ab",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_00/state_gpu.part0003.edr",
+          "sha256": "3233b2adc3e221489bca9b907d03e0a8178035fc2793d4e8a039155fa977dbcf",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_00/state_gpu.part0004.edr",
+          "sha256": "9c5abc2fcdaee9ec195c25cd2a6211d6c1e5055ee2bba1f96954cbbfa05970fe",
+          "bytes": 235848
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_01/state_gpu.part0002.edr",
+          "sha256": "fbbc02a8de7150300f75b3bb43a87d917010f24269dcc9897a4e337bf3d1d6bb",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_01/state_gpu.part0003.edr",
+          "sha256": "f9fc430fea8c8bdb26b94a507b3613445a0af3118693add9688e393539993bcf",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_01/state_gpu.part0004.edr",
+          "sha256": "bc4272b8aae44783734b096917af4f60c9868231c1a6ba70f5c15eaf0f3b9fa0",
+          "bytes": 235848
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_02/state_gpu.part0002.edr",
+          "sha256": "9f4489e9077a0e8731e2066cce4d11149893427a56ead00bef240bf2f2fe1c13",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_02/state_gpu.part0003.edr",
+          "sha256": "759880a1ef00b5bb61c2908d992408fd0bd565da2a124fa2d91891d2453dfc82",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_02/state_gpu.part0004.edr",
+          "sha256": "9869d12d49d49e8e8fbfe3bd0ddacf574c0922da740af45a4a49d65aa286ccdd",
+          "bytes": 235848
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_03/state_gpu.part0002.edr",
+          "sha256": "83eab019d3105e319cd363d8b9fdb96193a379ab17cd286e50aef810766f0cbc",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_03/state_gpu.part0003.edr",
+          "sha256": "532830ba4ba9405290901dd746ab028a99b1e12064f2cb84c06ce96dd5b47e7f",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_03/state_gpu.part0004.edr",
+          "sha256": "a0684dfe02b66edb33b244ab229601e53b42f82644af32006c698c7db0c829e4",
+          "bytes": 235848
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_04/state_gpu.part0002.edr",
+          "sha256": "86083e5f7e52306f8ef24a411f2e85653213ba8225ceb5ae9314a610f50eaf7d",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_04/state_gpu.part0003.edr",
+          "sha256": "f327f0631b7c0722c39d3e1b0452531f281cca90858285399426ca8d43c39ada",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_04/state_gpu.part0004.edr",
+          "sha256": "7cf031dae044009c242e909fd8ccca170244fac471fc92b0622a3637f106811d",
+          "bytes": 235848
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_05/state_gpu.part0002.edr",
+          "sha256": "f3b066ce7d17cfbaa30447813decf9d849b08650056ab386e98345a051fec6cb",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_05/state_gpu.part0003.edr",
+          "sha256": "86b0ca8e41dd7a7d21553c33bb19f3042687e026198e35736f53ce829dd4236d",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_05/state_gpu.part0004.edr",
+          "sha256": "aed8f1e62a16275239ab6516c451023c79c14a31c368138b0d725345adcb369a",
+          "bytes": 235848
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_06/state_gpu.part0002.edr",
+          "sha256": "0e63dcafd1fc12e640306db9f1fb49686a6b144d37f9e89c02e4d01fbb27d3c3",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_06/state_gpu.part0003.edr",
+          "sha256": "f59f9796d0715b8e1698727c4716b938ad8c703385089125226a8d5ba82cbb38",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_06/state_gpu.part0004.edr",
+          "sha256": "8650a7517bfd822a90e6b596d62b7d4151078875ab03bab3e51ce75142290eb7",
+          "bytes": 235848
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_07/state_gpu.part0002.edr",
+          "sha256": "1d4864b41abd1ad2f0d09ef916889e69463558e635e4ff60f810eed25724f548",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_07/state_gpu.part0003.edr",
+          "sha256": "801b6507df4f9459ab9faea2f63001e1c9f07db96d07889dea4aae7f0426ebf5",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_07/state_gpu.part0004.edr",
+          "sha256": "915b0046fd534ab649c377ecb70c023cdf11df4fec8d35449539c8d760abd657",
+          "bytes": 235848
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_08/state_gpu.part0002.edr",
+          "sha256": "8694419ee878a557b79b5a934a8877284639e34a3a649e7cae56173186594599",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_08/state_gpu.part0003.edr",
+          "sha256": "bbdc44e3fd66d4ea4ab5f05409e0a24f4ed79a066f695c56c4fbc2f979aa9ec6",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_08/state_gpu.part0004.edr",
+          "sha256": "bab929f94f8323d2fe65a9cb3f2fb346d817cbe39fb24be61395c610dd667dc2",
+          "bytes": 235848
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_09/state_gpu.part0002.edr",
+          "sha256": "b06240ffa6f971ad5cd8372e6bc5b3d2d938579c7afdc3e9a2190231b5fd0e81",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_09/state_gpu.part0003.edr",
+          "sha256": "a7238c82a98ad229af39d1f5b1f327efe067814a27fc98a843f85ba26de497d6",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_09/state_gpu.part0004.edr",
+          "sha256": "c7eaabe2161ea945a288a905d239d056be80dd786042d891969b78be09422fe6",
+          "bytes": 235848
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_10/state_gpu.part0002.edr",
+          "sha256": "6a274a16a087a6902a1422d7043676dd6bf5cf062ddd99b27e5810415bd152ca",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_10/state_gpu.part0003.edr",
+          "sha256": "b59081a8583edd4364d7a3c023797f5da694910f170f74d932eb73e61eef0f7a",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_10/state_gpu.part0004.edr",
+          "sha256": "37289eebe21a4db1d00f1a5d1dec66b15150a1a4550f1d88e72c663d5efda010",
+          "bytes": 235848
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_11/state_gpu.part0002.edr",
+          "sha256": "520d47ed1e7f7e779ae7043ce1998ca82ca54bd166ee0475068523b08a0788e1",
+          "bytes": 29568
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_11/state_gpu.part0003.edr",
+          "sha256": "f304a335cd5444dbb4faa7a2d00e6e7322eac6f9cb9bea9123533394d5d0536d",
+          "bytes": 5100936
+        },
+        {
+          "local_path": "raw/41-140/gpu_v01/replica_11/state_gpu.part0004.edr",
+          "sha256": "0d396225c26075525a8f948cee04bf5f8cd6634cf10483e8ab09c5ed1d7f2264",
+          "bytes": 235848
+        }
+      ]
+    }
+  }
+}

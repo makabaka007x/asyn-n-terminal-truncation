@@ -189,9 +189,20 @@ python -m cg12_contacts_310k.sample_contacts
 python -m cg12_contacts_310k.regional_probabilities
 ```
 
-The first command selects chains whose centers of mass lie in the central 10 nm of the slab. Both chains must qualify for an interchain contact. The minimum-image cutoff is 0.85 nm. The second command normalizes interchain counts by the number of directed chain pairs and compares common residue pairs. The shared 41–140 analysis requires both endpoints to fall in that interval.
+Run both commands when switching from the earlier central-region analysis. The sampler reads the 310 K slab for each construct and includes all 100 chains in every frame, including chains with zero contacts. The contact window covers 501–3000 ns. A contact requires a minimum-image bead distance of at most 0.85 nm. Intrachain pairs must be separated by at least three sequence positions. The common range requires both sites in residues 41–140.
 
-See `interchain_contacts/summary.csv` for full and shared ranges, `regions.csv` for regional probabilities, `delta.csv` for differences from full length in percentage points and `classes.csv` for residue-class comparisons.
+Each interchain contact contributes one endpoint to each chain. A residue-pair probability uses all 2,500 × 100 × 99 ordered chain pairs. For a range of length L, the interchain mean averages over L² residue pairs. The intrachain mean uses (L − 2)(L − 3)/2 eligible unordered pairs per chain. Standard errors use the sample standard deviation of five consecutive 500 ns block means divided by √5. The blocks come from one trajectory per construct.
+
+The following files are in `interchain_contacts/` under the output directory.
+
+| Figure | Output | Contents |
+|---|---|---|
+| 7a–d | `<construct>.npz` | Each row of `samples` gives time in ns, chain ID, mass-weighted radius of gyration in nm, intrachain count and interchain count. The aligned `shared` and `shared_intra` arrays give common-range interchain and intrachain counts. |
+| 7e–f, S20 | `*_types.csv`, `summary.csv`, `intrachain_summary.csv` | Residue-class endpoint counts, interchain and intrachain means. In the summary tables, probabilities are percentages and their SEMs are in percentage points. |
+| 7g, S21 | `contact_map` in the NPZ, `*_profile.csv`, `*_minus_WT_pp.csv` | Maps are fractions. Difference matrices are in percentage points. Profiles sum contacts over partner sites per directed chain pair. Differences use only sites shared with full length on both chains. Missing residues are NaN. |
+| 7h, S22–S23 | `regions.csv`, `delta.csv`, `classes.csv` | Regional mean percentages, changes relative to full length in percentage points and the residue-class breakdown of the three largest absolute regional changes per truncation. Each symmetric pair is ranked once. |
+
+Residue classes are charged (C), polar (P), hydrophobic (H), aromatic (A) and other (O). See [the sampler](cg12_contacts_310k/sample_contacts.py) for the class assignments.
 
 ## Simulation setup
 

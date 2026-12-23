@@ -1,104 +1,135 @@
-"""Five-region maps, common-site and residue-class summaries (Figs. 7, S20–S22)."""
+"""Whole-slab chain, region and residue-class statistics for Fig. 7 and Figs. S20–S23."""
 
 import numpy as np
 import pandas as pd
 
-from settings import OUTPUT
+from cg12_contacts_310k.sample_contacts import (
+    BLOCK_NS, FIRST_NS, LAST_NS, N_CHAINS, TYPE_BY_NAME,
+)
+from settings import NAMES, OUTPUT
 
-D = OUTPUT / "interchain_contacts"
-codes = list("CPHAO")
-groups = [
-    "LYS ARG ASP GLU",
-    "SER THR ASN GLN",
-    "ALA ILE LEU MET VAL",
-    "HIS TRP TYR PHE",
-    "GLY CYS PRO",
-]
-lookup = {nm: c for c, g in zip(codes, groups) for nm in g.split()}
-chosen = {
-    "7-140": [("N2", "N2"), ("NAC", "NAC")],
-    "41-140": [("N3", "N3"), ("N3", "CTD"), ("NAC", "CTD")],
-}
-edges = [0, 6, 40, 60, 95, 140]
-ranges = {
+CODES = "CPHAO"
+EDGES = [0, 6, 40, 60, 95, 140]
+REGIONS = {
     name: np.arange(lo, hi)
-    for name, lo, hi in zip(["N1", "N2", "N3", "NAC", "CTD"], edges, edges[1:])
+    for name, lo, hi in zip(["N1", "N2", "N3", "NAC", "CTD"], EDGES, EDGES[1:])
 }
-rows = []
-deltas = []
-summary = []
-types = []
-for u, k in enumerate(["1-140", "7-140", "41-140"]):
-    data = np.load(D / f"{k}.npz")
-    prob = 100 * data["contact_map"]
-    n = data["central_chain_count"]
-    denom = n * (n - 1)
-    assert len(n) == 2500 and denom.sum() == data["pairs_total"]
-    samples = data["samples"]
-    if not u:
-        wt = prob
-        category = np.array([lookup[nm] for nm in data["names"]])
+N_FRAMES = LAST_NS - FIRST_NS
+N_BLOCKS = N_FRAMES // BLOCK_NS
+DIRECTED_PAIRS = N_FRAMES * N_CHAINS * (N_CHAINS - 1)
+
+
+def pair_summary(values, length, *, intrachain):
+    """Mean counts per chain, mean pair probability (%) and block SEM (pp)."""
+    if intrachain:
+        # Unordered pairs, excluding sequence separations of one and two.
+        possible = (length - 2) * (length - 3) // 2
     else:
+        possible = (N_CHAINS - 1) * length**2
+    block_counts = values.reshape(N_BLOCKS, BLOCK_NS, N_CHAINS).mean(axis=(1, 2))
+    block_percent = 100 * block_counts / possible
+    return values.mean(), block_percent.mean(), block_percent.std(ddof=1) / np.sqrt(N_BLOCKS)
+
+
+def site_contacts(percent):
+    """Expected contacts per residue and ordered chain pair, ignoring absent sites."""
+    profile = np.nansum(percent, axis=0) / 100
+    profile[np.isnan(percent).all(axis=0)] = np.nan
+    return profile
+
+
+def region_means(prob):
+    """Each retained region pair appears once; missing residues remain masked."""
+    result = {}
+    for i, (a, left) in enumerate(REGIONS.items()):
+        for b in list(REGIONS)[i:]:
+            values = prob[np.ix_(left, REGIONS[b])]
+            if np.isnan(values).all():
+                continue
+            if not np.isfinite(values).all():
+                raise ValueError(f"Incomplete region {a}–{b}")
+            result[a, b] = values.mean()
+    return result
+
+
+def class_differences(delta, changes, category):
+    """Decompose the three largest absolute regional changes for one truncation."""
+    ranked = sorted(changes, key=lambda pair: abs(changes[pair]), reverse=True)
+    for a, b in ranked[:3]:
+        left, right = REGIONS[a], REGIONS[b]
+        for x in CODES:
+            for y in CODES:
+                ia = left[category[left] == x]
+                ib = right[category[right] == y]
+                sub = delta[np.ix_(ia, ib)]
+                if sub.size:
+                    yield a, b, x, y, sub.size, sub.mean()
+
+
+def summarize(directory):
+    rows, deltas, inter, intra, types = [], [], [], [], []
+    for key in NAMES:
+        with np.load(directory / f"{key}.npz") as data:
+            if (
+                "chains_per_frame" not in data
+                or data["chains_per_frame"] != N_CHAINS
+                or data["pairs_total"] != DIRECTED_PAIRS
+                or "shared_intra" not in data
+            ):
+                raise ValueError(
+                    f"{key}: rerun cg12_contacts_310k.sample_contacts for the whole slab"
+                )
+            samples = data["samples"]
+            prob = 100 * data["contact_map"]
+            for label, length, between, within in [
+                ("full", len(data["residues"]), samples[:, 4], samples[:, 3]),
+                ("common", 100, data["shared"], data["shared_intra"]),
+            ]:
+                stats = pair_summary(between, length, intrachain=False)
+                np.testing.assert_allclose(stats[1], prob[-length:, -length:].mean())
+                inter.append([key, label, *stats])
+                intra.append([key, label, *pair_summary(within, length, intrachain=True)])
+
+            counts = data["block_types"]
+            ns = data["block_observations"]
+            pd.DataFrame(dict(
+                type=list(CODES),
+                mean=counts.sum(0) / ns.sum(),
+                sem=(counts / ns[:, None]).std(0, ddof=1) / np.sqrt(N_BLOCKS),
+            )).to_csv(directory / f"{key}_types.csv", index=False)
+            if key == NAMES[0]:
+                wt = prob
+                category = np.array([CODES[TYPE_BY_NAME[n]] for n in data["names"]])
+
+        # The marginal profile is the expected contacts per site per ordered chain pair.
+        profile = site_contacts(prob)
+        # For S21, restrict the WT partner sites to the same retained residues.
         delta = prob - wt
-        np.savetxt(D / f"{k}_minus_WT_pp.csv", delta, delimiter=",")
-    for label, values, m in [
-        ("full", samples[:, 4], len(data["residues"])),
-        ("common", data["shared"], 100),
+        delta_profile = site_contacts(delta)
+        pd.DataFrame(dict(
+            residue=np.arange(1, 141), contacts=profile, delta_vs_WT=delta_profile,
+        )).to_csv(directory / f"{key}_profile.csv", index=False)
+
+        for (a, b), mean in region_means(prob).items():
+            rows.append([key, a, b, len(REGIONS[a]) * len(REGIONS[b]), DIRECTED_PAIRS, mean])
+        if key == NAMES[0]:
+            continue
+        np.savetxt(directory / f"{key}_minus_WT_pp.csv", delta, delimiter=",")
+        changes = region_means(delta)
+        for (a, b), mean in changes.items():
+            deltas.append([key, a, b, len(REGIONS[a]) * len(REGIONS[b]), mean])
+        types.extend([key, *row] for row in class_differences(delta, changes, category))
+
+    fields = "construct range contacts_per_chain mean_percent sem"
+    for name, records, columns in [
+        ("regions", rows, "construct region1 region2 residue_pairs directed_chain_pairs mean_percent"),
+        ("delta", deltas, "construct region1 region2 residue_pairs delta_pp_vs_WT"),
+        ("classes", types, "construct row_region col_region row_type col_type n_pairs delta_pp_vs_WT"),
+        ("summary", inter, fields),
+        ("intrachain_summary", intra, fields),
     ]:
-        counts = np.bincount(
-            (samples[:, 0].astype(int) - 501) // 500, weights=values, minlength=5
-        )
-        block = 100 * counts / denom.reshape(5, 500).sum(1) / m**2
-        summary.append(
-            [
-                k,
-                label,
-                values.mean(),
-                100 * values.sum() / denom.sum() / m**2,
-                block.std(ddof=1) / np.sqrt(5),
-            ]
-        )
-    for i, a in enumerate(list(ranges)[u:], u):
-        for b in list(ranges)[i:]:
-            ix = np.ix_(ranges[a], ranges[b])
-            val = prob[ix]
-            assert np.isfinite(val).all()
-            rows.append([k, a, b, val.size, denom.sum(), val.mean()])
-            if not u:
-                continue
-            deltas.append([k, a, b, val.size, delta[ix].mean()])
-            if (a, b) not in chosen[k]:
-                continue
-            for x in codes:
-                for y in codes:
-                    ia = ranges[a][category[ranges[a]] == x]
-                    ib = ranges[b][category[ranges[b]] == y]
-                    sub = delta[np.ix_(ia, ib)]
-                    assert sub.size
-                    types.append([k, a, b, x, y, sub.size, sub.mean()])
-    counts = data["block_types"]
-    ns = data["block_observations"]
-    pd.DataFrame(
-        dict(
-            type=codes,
-            mean=counts.sum(0) / ns.sum(),
-            sem=(counts / ns[:, None]).std(0, ddof=1) / np.sqrt(5),
-        )
-    ).to_csv(D / f"{k}_types.csv", index=False)
-for name, records, fields in [
-    (
-        "regions",
-        rows,
-        "construct region1 region2 residue_pairs directed_chain_pairs mean_percent",
-    ),
-    ("delta", deltas, "construct region1 region2 residue_pairs delta_pp_vs_WT"),
-    (
-        "classes",
-        types,
-        "construct row_region col_region row_type col_type n_pairs delta_pp_vs_WT",
-    ),
-    ("summary", summary, "construct range contacts_per_chain mean_percent sem"),
-]:
-    pd.DataFrame(records, columns=fields.split()).to_csv(
-        D / (name + ".csv"), index=False
-    )
+        pd.DataFrame(records, columns=columns.split()).to_csv(directory / (name + ".csv"), index=False)
+
+
+if __name__ == "__main__":
+    summarize(OUTPUT / "interchain_contacts")

@@ -1,4 +1,4 @@
-"""Residue contacts between chains in the central 10 nm, sampled every ns."""
+"""Whole-slab intrachain and interchain contacts at 310 K (Fig. 7 and Figs. S20–S23)."""
 
 import numpy as np
 
@@ -7,7 +7,6 @@ from cg08_model_assembly.trajectory import (
     chain,
     frames,
     neighbors,
-    openabc_centered_z,
     whole,
 )
 from settings import DATA, NAMES, OUTPUT
@@ -16,7 +15,8 @@ FIRST_NS, LAST_NS = 500, 3000
 
 BLOCK_NS = 500
 CUTOFF_NM = 0.85
-CENTRAL_NM = 5.0
+N_CHAINS = 100
+COMMON_FIRST = 41
 TYPES = (
     ("Charged", "LYS ARG ASP GLU"),
     ("Polar", "SER THR ASN GLN"),
@@ -31,6 +31,29 @@ TYPE_BY_NAME = {
 
 def sampled_frames(directory, first_ns=FIRST_NS + 1, last_ns=LAST_NS):
     yield from frames(directory, first_ns, last_ns, BOX)
+
+
+def contact_counts(chains, residues):
+    """Return full and common per-chain counts and the two interchain site indices."""
+    n, length, _ = chains.shape
+    pairs, left, right = neighbors(chains, BOX, cutoff=CUTOFF_NM)
+    i, j = (pairs % length).T
+    inter = left != right
+    intra = ~inter & (np.abs(j - i) > 2)
+    common = (residues[i] >= COMMON_FIRST) & (residues[j] >= COMMON_FIRST)
+
+    def endpoints(mask):
+        # Each interchain contact contributes to both chains, even for i == j.
+        return np.bincount(np.r_[left[mask], right[mask]], minlength=n)
+
+    return (
+        endpoints(inter),
+        endpoints(inter & common),
+        np.bincount(left[intra], minlength=n),
+        np.bincount(left[intra & common], minlength=n),
+        i[inter],
+        j[inter],
+    )
 
 
 def analyze(construct, output):
@@ -49,39 +72,24 @@ def analyze(construct, output):
     pairs_total = 0
     samples = []
     shared = []
-    central_counts = []
+    shared_intra = []
+    residues = indices + 1
+    chain_ids = np.arange(1, N_CHAINS + 1)
     observed = []
 
     for ns, frame in sampled_frames(directory):
-        assert frame.shape == (100 * residue_count, 3) and np.isfinite(frame).all()
-        chains = whole(frame.astype(np.float64).reshape(100, residue_count, 3), BOX)
+        assert frame.shape == (N_CHAINS * residue_count, 3)
+        chains = whole(frame.astype(np.float64).reshape(N_CHAINS, residue_count, 3), BOX)
         com = np.average(chains, axis=1, weights=mass)
-        bead_z = openabc_centered_z(chains, BOX, mass)
-        center_z = chains[0, 0, 2] - bead_z[0]
-        recentered = (com[:, 2] - center_z + BOX[2] / 2) % BOX[2] - BOX[2] / 2
-        selected = np.flatnonzero(np.abs(recentered) < CENTRAL_NM)
-        n_chains = len(selected)
-        central_counts.append(n_chains)
         observed.append(ns)
-        if not n_chains:
-            continue
-
-        focal = chains[selected]
-        displacements = focal - com[selected, None, :]
+        displacements = chains - com[:, None, :]
         rg = np.sqrt(np.average((displacements**2).sum(axis=2), axis=1, weights=mass))
-        pairs, chain_i, chain_j = neighbors(focal, BOX, cutoff=CUTOFF_NM)
-        inter = chain_i != chain_j
-        intra = ~inter & ((pairs[:, 1] - pairs[:, 0]) > 2)
-        per_chain_intra = np.bincount(chain_i[intra], minlength=n_chains)
-        per_chain_inter = np.bincount(
-            np.r_[chain_i[inter], chain_j[inter]], minlength=n_chains
-        )
-        endpoints = indices[pairs % residue_count] + 1
-        both = inter & (endpoints >= 41).all(axis=1)
-        shared.append(
-            np.bincount(np.r_[chain_i[both], chain_j[both]], minlength=n_chains)
-        )
-        residue_i, residue_j = (pairs[inter] % residue_count).T
+        (
+            per_chain_inter, common_inter, per_chain_intra, common_intra,
+            residue_i, residue_j,
+        ) = contact_counts(chains, residues)
+        shared.append(common_inter)
+        shared_intra.append(common_intra)
         bin_indices = np.r_[
             residue_i * residue_count + residue_j, residue_j * residue_count + residue_i
         ]
@@ -92,14 +100,14 @@ def analyze(construct, output):
         block_types[block] += np.bincount(
             types[np.r_[residue_i, residue_j]], minlength=len(TYPES)
         )
-        block_observations[block] += n_chains
-        pairs_total += n_chains * (n_chains - 1)
+        block_observations[block] += N_CHAINS
+        pairs_total += N_CHAINS * (N_CHAINS - 1)
 
         samples.append(
             np.column_stack(
                 (
-                    np.full(n_chains, ns),
-                    selected + 1,
+                    np.full(N_CHAINS, ns),
+                    chain_ids,
                     rg,
                     per_chain_intra,
                     per_chain_inter,
@@ -110,7 +118,10 @@ def analyze(construct, output):
             print(f"{construct}: processed through {ns} ns", flush=True)
 
     np.testing.assert_array_equal(observed, np.arange(FIRST_NS + 1, LAST_NS + 1))
-    assert pairs_total > 0 and (block_observations > 0).all()
+    assert pairs_total == len(observed) * N_CHAINS * (N_CHAINS - 1)
+    assert (block_observations == N_CHAINS * BLOCK_NS).all()
+    common = residues >= COMMON_FIRST
+    assert counts[np.ix_(common, common)].sum() == np.sum(shared)
     samples = np.concatenate(samples)
     assert samples[:, 4].sum() == counts.sum() == block_types.sum()
     assert len(samples) == block_observations.sum()
@@ -124,7 +135,7 @@ def analyze(construct, output):
         sampled_frames(directory, representative_ns, representative_ns)
     )
     representative = whole(
-        representative_frame.astype(np.float64).reshape(100, residue_count, 3), BOX
+        representative_frame.astype(np.float64).reshape(N_CHAINS, residue_count, 3), BOX
     )[chain_id - 1]
     representative -= np.average(representative, axis=0, weights=mass)
     rg_recomputed = np.sqrt(np.average((representative**2).sum(axis=1), weights=mass))
@@ -139,10 +150,11 @@ def analyze(construct, output):
         block_types=block_types,
         block_observations=block_observations,
         pairs_total=pairs_total,
-        residues=indices + 1,
+        residues=residues,
         names=names,
         source_xtcs=filenames,
-        central_chain_count=central_counts,
+        shared_intra=np.concatenate(shared_intra),
+        chains_per_frame=N_CHAINS,
         representative=representative,
         representative_ns=representative_ns,
         representative_chain_id=chain_id,
